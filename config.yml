@@ -1,0 +1,242 @@
+# ===== TBRK UHC =====
+# Semua teks mendukung kode warna & (contoh &a, &c, &l, &#FF0000) dan format <red>.
+
+# Status UHC. false = UHC mati (/uhc join ditolak, scoreboard/tab/scenario tidak aktif).
+# Ubah lewat /uhc on dan /uhc off.
+enabled: false
+
+# Simpan barang pemain saat /uhc join, kembalikan saat leave / game selesai
+restore-inventory: true
+
+# Boleh /uhc leave saat game berjalan (butuh /uhc leave confirm)
+allow-leave-during-game: true
+
+# solo / team
+mode: team
+team-size: 4
+min-players: 2
+
+# true = regen alami dari bar lapar aktif
+natural-regen: true
+
+# World tempat game berlangsung
+world: world
+
+# Lobby: atur dengan /uhc setlobby
+# lobby:
+#   world: world
+#   x: 0.5
+#   y: 100
+#   z: 0.5
+#   yaw: 0
+#   pitch: 0
+
+# Waktu dalam MENIT (bisa diubah lewat /uhc settime)
+# grace = PvP aktif DAN border mulai menyusut pada saat yang sama
+times:
+  grace: 10
+  border-duration: 30   # lama border menyusut sampai ukuran akhir
+  deathmatch: 60
+
+border:
+  start-size: 2000
+  final-size: 100
+  damage: 1.0
+  damage-buffer: 2.0
+
+scatter:
+  min-distance: 100
+  countdown-seconds: 5
+
+# Saat timer deathmatch habis, semua pemain hidup dipindah melingkar di sekeliling titik (0,0)
+deathmatch:
+  teleport: true
+  radius: 34
+  protect-seconds: 5
+
+end-delay-seconds: 10
+team-invite-expire-seconds: 60
+
+golden-head:
+  start-amount: 3
+  drop-on-death: true
+  regen-seconds: 9
+  regen-amplifier: 1
+  absorption-seconds: 120
+  absorption-amplifier: 1
+  food: 4
+  texture: ""
+
+features:
+  always-on: false
+  cutclean: true
+  timber: true
+  timber-max-logs: 250
+  timber-break-leaves: true
+  apple-chance: 0.05
+  apple-all-leaves: false
+  craft-enchant: true
+  craft-efficiency: 4
+  craft-fortune: 2
+
+# Resep craft tambahan (aktif saat UHC ON)
+recipes:
+  xp-bottle: true          # glass bottle di tengah + 4 lapis (atas, bawah, kiri, kanan)
+  xp-bottle-amount: 1
+  golden-apple: true       # apple di tengah + 4 gold ingot (atas, bawah, kiri, kanan)
+  anvil: true              # 7 iron ingot (atas 3, tengah 1, bawah 3)
+
+admin:
+  drop-items-on-switch: true
+
+# Pengumuman di tengah layar
+announcement:
+  title-seconds: 4
+  pvp-on:
+    enabled: true
+    title: "&c&lPVP AKTIF!"
+    subtitle: "&7Grace period selesai"
+    seconds: 4
+
+# Suara (nama suara Minecraft; kosongkan "" untuk mematikan)
+sounds:
+  countdown-start: "block.note_block.bell"
+  countdown-tick: "block.note_block.hat"
+  game-start: "entity.player.levelup"
+  pvp-on: "entity.ender_dragon.growl"
+  game-end: "entity.ender_dragon.growl"
+  announcement: "block.note_block.pling"
+  passive: "entity.experience_orb.pickup"
+
+# Judul beranimasi (scoreboard + tab)
+animation:
+  text: "TBRK UHC"
+  style: shine             # shine / pulse / typewriter / static
+  speed-ticks: 2
+  color-start: "#FF1A1A"
+  color-end: "#FFB0B0"
+  shine-width: 2
+  gap-frames: 20
+
+# Tab list (hanya tampil setelah /uhc join). {title} = judul beranimasi.
+tab:
+  enabled: true
+  show-to-admins: true
+  show-to-spectators: true
+  header:
+    - ""
+    - "{title}"
+    - ""
+  footer:
+    - ""
+    - "&7Selamat bermain!"
+    - ""
+
+# Scoreboard (hanya tampil setelah /uhc join). Maksimal 15 baris.
+# Hapus baris = matikan baris itu. Ubah urutan = ubah urutan tampil.
+# Placeholder: {alive} {teams} {team} {border} {pvp} {deathmatch} {kills} {role} {timer}
+#              {players} {mode} {phase}
+# Baris dengan {teams}/{team} otomatis disembunyikan di mode solo.
+scoreboard:
+  enabled: true
+  show-to-admins: true
+  show-to-spectators: true
+
+  text:
+    pvp-active: "&aACTIVE"
+    pvp-off: "&cOFF &7({time})"
+    pvp-idle: "&cOFF"
+    deathmatch-active: "&cACTIVE"
+    deathmatch-wait: "&f{time}"
+
+  lobby:
+    - "&7Status: &eMenunggu"
+    - "&7Pemain: &f{players}"
+    - "&7Mode: &f{mode}"
+    - "&7Role: &f{role}"
+
+  player:
+    - "&7Alive: &f{alive}"
+    - "&7Teams: &f{teams}"
+    - "&7Border: &f{border}"
+    - "&7PVP: {pvp}"
+    - "&7Deathmatch: {deathmatch}"
+    - "&7Kills: &f{kills}"
+    - "&7Role: &f{role}"
+    - "&7Timer: &f{timer}"
+
+  # Scoreboard admin: halaman bergantian otomatis, atau kunci dengan /uhc view <halaman>
+  # Placeholder tambahan: {target} {target-hp} {target-kills} {target-role} {target-team}
+  #                       {target-dist} {target-xyz}
+  # Daftar dinamis: {list:kills} {list:players} {list:teams}
+  admin:
+    rotate-seconds: 8
+    pages:
+      game:
+        - "&7Fase: &f{phase}"
+        - "&7Timer: &f{timer}"
+        - "&7PVP: {pvp}"
+        - "&7Deathmatch: {deathmatch}"
+        - "&7Border: &f{border}"
+        - "&7Alive: &f{alive}"
+        - "&7Teams: &f{teams}"
+        - ""
+        - "&6Target: &f{target}"
+        - "&7HP: &c{target-hp}"
+        - "&7Role: &f{target-role} &7Tim: &f{target-team}"
+        - "&7Kills: &e{target-kills}"
+        - "&7Jarak: &f{target-dist}"
+      players:
+        - "&c&lPemain"
+        - "{list:players}"
+      kills:
+        - "&c&lKills"
+        - "{list:kills}"
+      teams:
+        - "&c&lTim"
+        - "{list:teams}"
+
+# Role dipilih sendiri oleh pemain (Nether Star di hotbar atau /uhc role).
+# Pemain yang tidak memilih tidak mendapat kit. Format kit: MATERIAL:jumlah
+roles:
+  enchanter:
+    save-xp-bottle-chance: 0.30
+    kit:
+      - ENCHANTING_TABLE:1
+      - LAPIS_LAZULI:16
+      - EXPERIENCE_BOTTLE:10
+  miner:
+    double-ore-chance: 0.30
+    kit:
+      - IRON_PICKAXE:1
+      - TORCH:16
+  trapper:
+    return-kit-chance: 0.30
+    kit:
+      - COBWEB:8
+      - LAVA_BUCKET:1
+      - WATER_BUCKET:1
+      - FLINT_AND_STEEL:1
+  bowwer:
+    long-shot-distance: 15
+    long-shot-bonus: 0.30
+    kit:
+      - BOW:1
+      - ARROW:32
+  alchemist:
+    return-splash-chance: 0.30
+    kit:
+      - BREWING_STAND:1
+      - NETHER_WART:8
+      - BLAZE_POWDER:4
+      - GLASS_BOTTLE:6
+      - SUGAR:4
+      - GLISTERING_MELON_SLICE:2
+  warrior:
+    kill-strength-seconds: 15
+    kill-strength-level: 1
+    kit:
+      - IRON_SWORD:1
+      - SHIELD:1
+      - IRON_HELMET:1
+      - COOKED_BEEF:16
